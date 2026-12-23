@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b35">
+<title>CADEAU DATA BUNDLE HUB</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fc;color:#172033}
+header{background:#101b35;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:21px;font-weight:bold}
+header a{color:white;text-decoration:none}
+.hero{background:linear-gradient(130deg,#101b35,#315efb);color:white;padding:65px 7%;text-align:center}
+.hero h1{font-size:42px;margin:10px}
+.hero p{color:#dce5ff;line-height:1.6}
+.cta{display:inline-block;background:#19c5d8;color:#101b35;padding:14px 24px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:15px}
+main{max-width:1050px;margin:auto;padding:35px 5%}
+h2{text-align:center}
+.subtitle{text-align:center;color:#68758b}
+.networks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}
+.network{background:white;border:2px solid #e1e6ef;border-radius:13px;padding:17px;font-weight:bold;cursor:pointer}
+.network.active{border-color:#315efb;background:#edf2ff;color:#315efb}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.bundle{background:white;border:1px solid #e1e6ef;padding:17px;border-radius:14px;text-align:center}
+.bundle strong{font-size:25px;display:block;color:#101b35}
+.bundle p{color:#68758b}
+.bundle button{background:#315efb;color:white;border:0;padding:11px;width:100%;border-radius:8px;font-weight:bold;cursor:pointer}
+.bundle.selected{border:2px solid #315efb}
+.checkout{background:white;border-radius:16px;padding:23px;margin-top:30px}
+input{width:100%;padding:15px;border:1px solid #dce2ed;border-radius:9px;margin:10px 0 18px;font-size:16px}
+label{font-weight:bold}
+.pay{background:#315efb;color:white;border:0;padding:16px;width:100%;border-radius:10px;font-weight:bold;font-size:16px}
+.summary{background:#f2f5fc;padding:17px;border-radius:12px;margin-top:20px}
+.summary p{display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding:9px 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px}
+.step{background:white;padding:18px;border-radius:12px}
+footer{background:#101b35;color:white;text-align:center;padding:30px}
+.small{font-size:12px;color:#68758b;line-height:1.6}
+#notice{display:none;background:#e9f5ff;padding:13px;border-radius:9px;margin-top:15px}
+@media(max-width:650px){
+.hero h1{font-size:32px}
+.grid{grid-template-columns:repeat(2,1fr)}
+.networks{grid-template-columns:1fr}
+.steps{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">CADEAU DATA HUB</div>
+<a href="#bundles">Buy Data →</a>
+</header>
+
+<section class="hero">
+<p>WELCOME TO CADEAU</p>
+<h1>Affordable Data Bundles</h1>
+<p>Stay connected with affordable data packages in Ghana.</p>
+<a class="cta" href="#bundles">Explore Bundles</a>
+</section>
+
+<main id="bundles">
+<h2>Choose Your Network</h2>
+<p class="subtitle">Select your preferred network.</p>
+
+<div class="networks">
+<button class="network active" data-network="MTN">🟡 MTN</button>
+<button class="network" data-network="Telecel">🔴 Telecel</button>
+<button class="network" data-network="AirtelTigo">🟢 AirtelTigo</button>
+</div>
+
+<h2>Available Data Bundles</h2>
+<div class="grid" id="bundleGrid"></div>
+
+<section class="checkout">
+<h2>Complete Your Order</h2>
+
+<label>Recipient phone number</label>
+<input id="phone" type="tel" placeholder="Enter phone number" maxlength="15">
+
+<label>Customer name (optional)</label>
+<input id="customer" type="text" placeholder="Enter your name">
+
+<div class="summary">
+<h3>Order Summary</h3>
+<p><span>Network</span><b id="networkText">MTN</b></p>
+<p><span>Bundle</span><b id="bundleText">Not selected</b></p>
+<p><span>Phone</span><b id="phoneText">—</b></p>
+<p><span>Total</span><b id="priceText">GH₵0.00</b></p>
+</div>
+
+<button class="pay" id="orderBtn">CONTINUE TO PAYMENT</button>
+<div id="notice"></div>
+
+<p class="small">
+Payment is not yet connected. This is a demonstration checkout;
+no money will be collected.
+</p>
+</section>
+
+<h2>How It Works</h2>
+<div class="steps">
+<div class="step"><b>1. Choose Network</b><p>Select your preferred network.</p></div>
+<div class="step"><b>2. Select Bundle</b><p>Choose the data package you want.</p></div>
+<div class="step"><b>3. Place Order</b><p>Enter your phone number and continue.</p></div>
+</div>
+</main>
+
+<footer>
+<h3>CADEAU DATA BUNDLE HUB</h3>
+<p>Affordable data. Reliable service.</p>
+<p>© 2026 Cadeau Data Bundle Hub</p>
+</footer>
+
+<script>
+const bundles=[
+{size:"1GB",price:8},
+{size:"2GB",price:15},
+{size:"3GB",price:22},
+{size:"4GB",price:29},
+{size:"5GB",price:36},
+{size:"6GB",price:43},
+{size:"8GB",price:56},
+{size:"10GB",price:69},
+{size:"15GB",price:99},
+{size:"20GB",price:129}
+];
+
+let network="MTN";
+let selected=null;
+
+const grid=document.getElementById("bundleGrid");
+
+function money(value){
+return "GH₵"+value.toFixed(2);
+}
+
+function render(){
+grid.innerHTML="";
+
+bundles.forEach((bundle,index)=>{
+const card=document.createElement("div");
+card.className="bundle"+(selected===index?" selected":"");
+
+card.innerHTML=`
+<strong>${bundle.size}</strong>
+<p>Data Bundle</p>
+<h3>${money(bundle.price)}</h3>
+<button>${selected===index?"SELECTED ✓":"SELECT BUNDLE"}</button>
+`;
+
+card.addEventListener("click",()=>{
+selected=index;
+render();
+updateSummary();
+});
+
+grid.appendChild(card);
+});
+}
+
+function updateSummary(){
+document.getElementById("networkText").textContent=network;
+document.getElementById("bundleText").textContent=
+selected===null?"Not selected":bundles[selected].size;
+document.getElementById("phoneText").textContent=
+document.getElementById("phone").value||"—";
+document.getElementById("priceText").textContent=
+selected===null?money(0):money(bundles[selected].price);
+}
+
+document.querySelectorAll(".network").forEach(button=>{
+button.addEventListener("click",()=>{
+network=button.dataset.network;
+
+document.querySelectorAll(".network").forEach(item=>{
+item.classList.toggle("active",item===button);
+});
+
+updateSummary();
+});
+});
+
+document.getElementById("phone").addEventListener("input",updateSummary);
+
+document.getElementById("orderBtn").addEventListener("click",()=>{
+const phone=document.getElementById("phone").value.replace(/\D/g,"");
+const notice=document.getElementById("notice");
+
+notice.style.display="block";
+
+if(selected===null){
+notice.textContent="Please select a data bundle.";
+return;
+}
+
+if(phone.length<10||phone.length>12){
+notice.textContent="Please enter a valid phone number.";
+return;
+}
+
+notice.textContent="Order details confirmed. Payment integration will be connected before accepting orders.";
+});
+
+render();
+updateSummary();
+</script>
+</body>
+</html>
