@@ -188,24 +188,68 @@ updateSummary();
 
 document.getElementById("phone").addEventListener("input",updateSummary);
 
-document.getElementById("orderBtn").addEventListener("click",()=>{
-const phone=document.getElementById("phone").value.replace(/\D/g,"");
-const notice=document.getElementById("notice");
 
-notice.style.display="block";
+document.getElementById("orderBtn").addEventListener("click", async () => {
+  const phone = document.getElementById("phone").value.replace(/\D/g, "");
+  const customer = document.getElementById("customer").value.trim();
+  const notice = document.getElementById("notice");
+  const button = document.getElementById("orderBtn");
 
-if(selected===null){
-notice.textContent="Please select a data bundle.";
-return;
-}
+  notice.style.display = "block";
 
-if(phone.length<10||phone.length>12){
-notice.textContent="Please enter a valid phone number.";
-return;
-}
+  if (selected === null) {
+    notice.textContent = "Please select a data bundle.";
+    return;
+  }
 
-notice.textContent="Order details confirmed. Payment integration will be connected before accepting orders.";
+  if (phone.length < 10 || phone.length > 12) {
+    notice.textContent = "Please enter a valid phone number.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "SAVING ORDER...";
+
+  try {
+    const response = await fetch(
+      SUPABASE_URL + "/rest/v1/orders",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY,
+          "Authorization": "Bearer " + SUPABASE_KEY,
+          "Prefer": "return=representation"
+        },
+        body: JSON.stringify({
+          customer_name: customer || null,
+          phone: phone,
+          network: network,
+          bundle_name: bundles[selected].size,
+          amount: bundles[selected].price,
+          payment_status: "pending",
+          order_status: "pending"
+        })
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(await response.text());
+    }
+
+    notice.textContent =
+      "Order saved successfully! Payment setup is coming next.";
+
+  } catch (error) {
+    console.error(error);
+    notice.textContent =
+      "Could not save your order. Please try again.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "CONTINUE TO PAYMENT";
+  }
 });
+
 
 render();
 updateSummary();
